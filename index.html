@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEO Data Transformer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <div id="root"></div>
+
+    <script type="module">
+      import React, { useEffect, useState } from "https://esm.sh/react@18.2.0";
+      import { createRoot } from "https://esm.sh/react-dom@18.2.0/client";
+
+      const mockSeoDashboard = {
+        criticalActions: [
+          "Fix missing meta descriptions on top 12 landing pages",
+          "Resolve 404 errors found on high-traffic category links",
+          "Improve Core Web Vitals on mobile product detail pages",
+        ],
+        businessValue: [
+          {
+            initiative: "Optimize title tags for commercial keywords",
+            estimatedImpact: "High: +18% organic click-through rate",
+          },
+          {
+            initiative: "Refresh outdated blog content cluster",
+            estimatedImpact: "Medium: +12% qualified sessions",
+          },
+          {
+            initiative: "Add FAQ schema markup to key service pages",
+            estimatedImpact: "Medium: +9% SERP visibility",
+          },
+        ],
+        technicalDebt: [
+          "Consolidate duplicate H1 tags across template variants",
+          "Replace redirect chains with direct 301 mappings",
+          "Remove orphan pages with no internal linking",
+          "Standardize canonical tag generation in page templates",
+        ],
+      };
+
+      function SectionCard({ title, subtitle, children }) {
+        return React.createElement(
+          "section",
+          { className: "rounded-xl border border-slate-200 bg-white p-5 shadow-sm" },
+          React.createElement("h2", { className: "text-lg font-semibold" }, title),
+          React.createElement("p", { className: "mt-1 text-sm text-slate-500" }, subtitle),
+          React.createElement("div", { className: "mt-4" }, children)
+        );
+      }
+
+      function App() {
+        const [rawSeoInput, setRawSeoInput] = useState("");
+        const [dashboardData, setDashboardData] = useState(null);
+        const [agentNarrative, setAgentNarrative] = useState("");
+
+        const agentSteps = [
+          "Step 1: Identifying high-impact keywords with strong opportunity gaps.",
+          "Step 2: Correlating technical crawl errors with traffic loss patterns.",
+          "Step 3: Scoring fixes by urgency, potential uplift, and implementation effort.",
+          "Step 4: Grouping actions into Critical Actions, Business Value, and Technical Debt.",
+          "Step 5: Finalizing prioritized recommendations for fastest SEO wins.",
+        ];
+
+        const handleTransform = () => {
+          if (!rawSeoInput.trim()) {
+            alert("Please paste raw SEO data before transforming.");
+            return;
+          }
+
+          setAgentNarrative("");
+          setDashboardData(mockSeoDashboard);
+        };
+
+        useEffect(() => {
+          if (!dashboardData) {
+            return;
+          }
+
+          const narrativeText = agentSteps.join("\n");
+          let charIndex = 0;
+          const timer = setInterval(() => {
+            charIndex += 1;
+            setAgentNarrative(narrativeText.slice(0, charIndex));
+            if (charIndex >= narrativeText.length) {
+              clearInterval(timer);
+            }
+          }, 28);
+
+          return () => clearInterval(timer);
+        }, [dashboardData]);
+
+        return React.createElement(
+          "main",
+          { className: "mx-auto max-w-6xl p-6 md:p-10" },
+          React.createElement("h1", { className: "text-3xl font-bold tracking-tight" }, "SEO Data Transformer"),
+          React.createElement(
+            "p",
+            { className: "mt-2 text-slate-600" },
+            "Paste raw SEO data, then click Transform to view a clean dashboard."
+          ),
+          React.createElement(
+            "div",
+            { className: "mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm" },
+            React.createElement("label", { className: "mb-2 block text-sm font-medium" }, "Raw SEO Data"),
+            React.createElement("textarea", {
+              className:
+                "h-64 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none ring-0 transition focus:border-blue-500",
+              placeholder:
+                "Paste crawl reports, page metadata, keyword rankings, or other SEO exports here...",
+              value: rawSeoInput,
+              onChange: (event) => setRawSeoInput(event.target.value),
+            }),
+            React.createElement(
+              "button",
+              {
+                className:
+                  "mt-4 inline-flex rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400",
+                onClick: handleTransform,
+              },
+              "Transform"
+            )
+          ),
+          dashboardData &&
+            React.createElement(
+              "div",
+              { className: "mt-8 grid grid-cols-1 gap-5 xl:grid-cols-4" },
+              React.createElement(
+                "div",
+                { className: "grid grid-cols-1 gap-5 xl:col-span-3 lg:grid-cols-3" },
+                React.createElement(
+                  SectionCard,
+                  {
+                    title: "Critical Actions",
+                    subtitle: "High Priority",
+                  },
+                  React.createElement(
+                    "ul",
+                    { className: "space-y-2 text-sm" },
+                    dashboardData.criticalActions.map((item) =>
+                      React.createElement(
+                        "li",
+                        {
+                          key: item,
+                          className:
+                            "rounded-md border border-red-200 bg-red-50 px-3 py-2 text-red-800",
+                        },
+                        item
+                      )
+                    )
+                  )
+                ),
+                React.createElement(
+                  SectionCard,
+                  {
+                    title: "Business Value",
+                    subtitle: "Estimated Impact",
+                  },
+                  React.createElement(
+                    "ul",
+                    { className: "space-y-2 text-sm" },
+                    dashboardData.businessValue.map((item) =>
+                      React.createElement(
+                        "li",
+                        {
+                          key: item.initiative,
+                          className:
+                            "rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900",
+                        },
+                        React.createElement("p", { className: "font-medium" }, item.initiative),
+                        React.createElement("p", { className: "mt-0.5 text-xs text-emerald-700" }, item.estimatedImpact)
+                      )
+                    )
+                  )
+                ),
+                React.createElement(
+                  SectionCard,
+                  {
+                    title: "Technical Debt",
+                    subtitle: "Fixes needed",
+                  },
+                  React.createElement(
+                    "ul",
+                    { className: "space-y-2 text-sm" },
+                    dashboardData.technicalDebt.map((item) =>
+                      React.createElement(
+                        "li",
+                        {
+                          key: item,
+                          className:
+                            "rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900",
+                        },
+                        item
+                      )
+                    )
+                  )
+                )
+              ),
+              React.createElement(
+                "aside",
+                { className: "rounded-xl border border-slate-200 bg-slate-900 p-5 text-slate-100 shadow-sm" },
+                React.createElement("h2", { className: "text-lg font-semibold" }, "Agent Logic"),
+                React.createElement(
+                  "p",
+                  { className: "mt-1 text-sm text-slate-300" },
+                  "How the AI prioritized SEO recommendations"
+                ),
+                React.createElement(
+                  "pre",
+                  {
+                    className:
+                      "mt-4 min-h-64 whitespace-pre-wrap rounded-md border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-cyan-200",
+                  },
+                  agentNarrative || "Waiting for transform..."
+                )
+              )
+            )
+        );
+      }
+
+      createRoot(document.getElementById("root")).render(React.createElement(App));
+    </script>
+  </body>
+</html>
